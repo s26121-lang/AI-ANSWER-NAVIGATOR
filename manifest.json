@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AI Answer Navigator",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "ページの文章や入力欄を調べ、学習の根拠と空欄のヒントを探す学習アシスタント。",
   "permissions": [
     "activeTab",
