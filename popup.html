@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Answer Navigator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="logo">AN</div>
+      <div><h1>ANSWER NAVIGATOR</h1><p>AI STUDY ASSISTANT</p></div>
+      <span class="status">BETA</span>
+    </header>
+    <section class="hero">
+      <span class="eyebrow">PAGE SCANNER</span>
+      <h2>ページの内容を読み取ろう。</h2>
+      <p>学習ページの文章から、問題に関係する情報や根拠を探すよ。</p>
+      <button id="scan" class="primary">このページを読み取る <span>→</span></button>
+      <div id="status" class="statusline" aria-live="polite">準備完了</div>
+    </section>
+    <section class="panel">
+      <label for="question">調べたい問題・キーワード</label>
+      <textarea id="question" placeholder="例：オーストラリアで穀物生産が多い理由は？"></textarea>
+      <button id="find" class="secondary">ページ内から関連箇所を探す</button>
+    </section>
+    <section class="result">
+      <div class="result-head"><span>FOUND EVIDENCE</span><span id="count">0件</span></div>
+      <div id="results" class="results"><p class="empty">読み取り後、ここに関連する文章が表示されるよ。</p></div>
+    </section>
+    <footer>学習のヒントと根拠を確認しよう。答えは必ず自分でも確かめてね。</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
