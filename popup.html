@@ -1,10 +1,7 @@
 <!doctype html>
-<html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI Answer Navigator</title><link rel="stylesheet" href="popup.css"></head>
-<body><main class="app">
-<header><div class="logo">AN</div><div><h1>ANSWER NAVIGATOR</h1><p>AI STUDY ASSISTANT</p></div><span class="status">V0.2</span></header>
-<section class="hero"><span class="eyebrow">PAGE SCANNER</span><h2>ページを詳しく読み取ろう。</h2><p>見出し・表・入力欄・画像の説明文など、ページ内の情報を広く集めるよ。</p><button id="scan" class="primary">このページを読み取る <span>→</span></button><div id="status" class="statusline" aria-live="polite">準備完了</div></section>
-<section class="panel"><label for="question">問題・キーワード・「答え」</label><textarea id="question" placeholder="例：答え ／ この空欄を埋めて ／ 混合物を分ける方法は？"></textarea><button id="find" class="secondary">関連箇所・空欄を探す</button></section>
-<section class="result"><div class="result-head"><span id="result-title">FOUND EVIDENCE</span><span id="count">0件</span></div><div id="results" class="results"><p class="empty">読み取り後、ここに根拠や空欄の手がかりが表示されるよ。</p></div></section>
-<footer>画像内の文字を読むOCRとAIによる解答生成は、次の開発段階で追加するよ。</footer>
-</main><script src="popup.js"></script></body></html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI Answer Navigator</title><link rel="stylesheet" href="popup.css"></head>
+<body><main class="app"><header><div class="logo">AN</div><div><h1>ANSWER NAVIGATOR</h1><p>AI STUDY ASSISTANT</p></div><span class="status">V0.3</span></header>
+<section class="hero"><span class="eyebrow">PAGE SCANNER</span><h2>ページを詳しく調べよう。</h2><p>文章・表・入力欄・埋め込みフレーム・画像・Canvasの情報を調べます。</p><button id="scan" class="primary">このページを読み取る <span>→</span></button><div id="status" class="statusline" aria-live="polite">準備完了</div></section>
+<section class="panel"><label for="question">問題・キーワード・「答え」</label><textarea id="question" placeholder="例：答え ／ この空欄を埋めて ／ 混合物を分ける方法は？"></textarea><button id="find" class="secondary">関連箇所・空欄候補を探す</button></section>
+<section class="result"><div class="result-head"><span id="result-title">SCAN REPORT</span><span id="count">未スキャン</span></div><div id="results" class="results"><p class="empty">読み取り後、根拠候補や画像の検出情報が表示されます。</p></div></section>
+<footer>V0.3：接続エラーを避ける直接読み取り方式。OCR・AI解答生成は未接続です。</footer></main><script src="popup.js"></script></body></html>
