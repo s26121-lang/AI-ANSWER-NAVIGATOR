@@ -14,7 +14,7 @@ async function readPage(tab){
     target:{tabId:tab.id,allFrames:true},
     func:()=>{
       const parts=[];
-      const add=v=>{const s=(v||"").replace(/\\s+/g," ").trim();if(s&&!parts.includes(s))parts.push(s);};
+      const add=v=>{const s=(v||"").replace(/\s+/g," ").trim();if(s&&!parts.includes(s))parts.push(s);};
       add(document.title);
       document.querySelectorAll("h1,h2,h3,h4,p,li,td,th,caption,figcaption,label,button,[role='heading'],[aria-label],input,textarea,select").forEach(el=>{
         if(el.matches("input,textarea,select")){
@@ -25,11 +25,11 @@ async function readPage(tab){
       });
       add(document.body?.innerText||"");
       document.querySelectorAll("img").forEach(img=>{add(img.alt);add(img.title);});
-      return {title:document.title,text:parts.join("\\n"),url:location.href};
+      return {title:document.title,text:parts.join("\n"),url:location.href};
     }
   });
   const valid=frames.map(x=>x.result).filter(x=>x?.text);
-  const combined=valid.map((x,i)=>`[フレーム${i+1}] ${x.title}\\n${x.text}`).join("\\n\\n").slice(0,120000);
+  const combined=valid.map((x,i)=>`[フレーム${i+1}] ${x.title}\n${x.text}`).join("\n\n").slice(0,120000);
   if(!combined.trim())throw new Error("ページ内の文章を取得できませんでした。画像・PDF・キャンバス表示はOCRが必要な場合があります。");
   await chrome.storage.local.set({lastPageText:combined,lastPageTitle:tab.title});
   return {text:combined,title:tab.title,frameCount:valid.length};
@@ -51,8 +51,8 @@ $("find").addEventListener("click",async()=>{
     let pageText=data.lastPageText;
     if(!pageText){const r=await readPage(tab);pageText=r.text;}
     if(/答え|空欄|穴埋め/.test(q)){showBlanks(pageText);return;}
-    const terms=q.toLowerCase().split(/[\\s、。！？?!,.「」『』（）()]+/).filter(x=>x.length>=2);
-    const blocks=pageText.split(/\\n+/).map(x=>x.trim()).filter(x=>x.length>8);
+    const terms=q.toLowerCase().split(/[\s、。！？?!,.「」『』（）()]+/).filter(x=>x.length>=2);
+    const blocks=pageText.split(/\n+/).map(x=>x.trim()).filter(x=>x.length>8);
     const scored=blocks.map((text,index)=>({text,index,score:terms.reduce((n,t)=>n+(text.toLowerCase().includes(t)?1:0),0)}))
       .filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,8);
     renderMatches(scored,tab);
@@ -60,8 +60,8 @@ $("find").addEventListener("click",async()=>{
 });
 function showBlanks(text){
   $("result-title").textContent="BLANK DETECTION";
-  const lines=text.split(/\\n+/).map(x=>x.trim()).filter(Boolean);
-  const patterns=[/□{1,}|■{1,}|＿{1,}|_{2,}/g,/（\\s*）|\\(\\s*\\)/g,/空欄|[？?]{2,}/g];
+  const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const patterns=[/□{1,}|■{1,}|＿{1,}|_{2,}/g,/（\s*）|\(\s*\)/g,/空欄|[？?]{2,}/g];
   const found=[];
   lines.forEach((line,i)=>{if(patterns.some(re=>re.test(line))){const context=[lines[i-1],line,lines[i+1]].filter(Boolean).join(" ");if(!found.includes(context))found.push(context);}});
   $("count").textContent=found.length+"か所";
