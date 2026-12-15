@@ -1,19 +1,9 @@
 {
   "manifest_version": 3,
   "name": "AI Answer Navigator",
-  "version": "0.1.0",
-  "description": "ページの内容を読み取り、学習のヒントと根拠を見つける学習アシスタント。",
+  "version": "0.2.0",
+  "description": "ページの文章や入力欄を調べ、学習の根拠と空欄のヒントを探す学習アシスタント。",
   "permissions": ["activeTab", "storage"],
-  "host_permissions": [],
-  "action": {
-    "default_title": "AI Answer Navigator",
-    "default_popup": "popup.html"
-  },
-  "content_scripts": [
-    {
-      "matches": ["http://*/*", "https://*/*"],
-      "js": ["content.js"],
-      "run_at": "document_idle"
-    }
-  ]
+  "action": {"default_title": "AI Answer Navigator", "default_popup": "popup.html"},
+  "content_scripts": [{"matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "run_at": "document_idle"}]
 }
